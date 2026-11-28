@@ -480,37 +480,44 @@ def screen_records(
 
 
 def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
-    selected: list[dict[str, Any]] = []
+    """Merge duplicate records transitively and retain the most complete record."""
+    parents = list(range(len(records)))
+
+    def find(index: int) -> int:
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def union(left: int, right: int) -> None:
+        left_root = find(left)
+        right_root = find(right)
+        if left_root != right_root:
+            parents[right_root] = left_root
+
     key_to_index: dict[tuple[str, ...], int] = {}
-    for record in records:
+    for index, record in enumerate(records):
         doi = normalize_doi(record.get("doi"))
         paper_id = clean_text(record.get("paper_id")).casefold()
+        source = clean_text(record.get("source")).casefold()
         title = normalize_title(record.get("title"))
         keys: list[tuple[str, ...]] = []
         if doi:
             keys.append(("doi", doi))
         if paper_id:
-            keys.append(("paper_id", clean_text(record.get("source")), paper_id))
+            keys.append(("paper_id", source, paper_id))
         if title:
             keys.append(("title", title))
-        existing_indices = [key_to_index[key] for key in keys if key in key_to_index]
-        if existing_indices:
-            index = min(existing_indices)
-            if record_completeness(record) > record_completeness(selected[index]):
-                selected[index] = record
-            for key in keys:
-                key_to_index[key] = index
-        else:
-            index = len(selected)
-            selected.append(record)
-            if keys:
-                for key in keys:
-                    key_to_index[key] = index
-            else:
-                key_to_index[("unique", str(index))] = index
+        for key in keys:
+            previous = key_to_index.setdefault(key, index)
+            union(index, previous)
+
+    groups: dict[int, list[dict[str, Any]]] = {}
+    for index, record in enumerate(records):
+        groups.setdefault(find(index), []).append(record)
+    ordered_groups = sorted(groups.values(), key=lambda group: min(records.index(item) for item in group))
+    selected = [max(group, key=record_completeness) for group in ordered_groups]
     return selected, len(records) - len(selected)
-
-
 def write_csv(path: Path, rows: list[dict[str, Any]], fields: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
