@@ -2,6 +2,8 @@
 
 # 🧠 Agentic AI for Automated Literature Analysis and Research-Gap Identification
 
+[![Tests](https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research/actions/workflows/tests.yml)
+
 ### A Modular AI-Assisted Framework for Healthcare Explainable Artificial Intelligence (XAI)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
@@ -371,13 +373,13 @@ outputs/figures/
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/prannoychandola/agentic-ai-xai-research.git
+git clone https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research.git
 ```
 
 ## 2. Navigate to the Project
 
 ```bash
-cd agentic-ai-xai-research
+cd agentic-ai-literature-analysis-healthcare-xai-research
 ```
 
 ## 3. Create a Virtual Environment
@@ -405,6 +407,15 @@ pip install -r requirements.txt
 
 ---
 
+## 5. Run the Offline Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The suite checks committed artifact integrity, repository-relative paths, duplicate merging (including transitive matches), and retry behavior without contacting external literature APIs. GitHub Actions runs the same suite on Python 3.10 and 3.12.
+
+---
 # 🔐 Environment Configuration
 
 Copy the example environment file.
