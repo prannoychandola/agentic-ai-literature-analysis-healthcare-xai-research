@@ -15,6 +15,7 @@ from typing import Any
 import numpy as np
 
 from .provenance import verify_manifest
+from .evidence_validation import verify_candidates
 
 from .config import PROJECT_ROOT
 
@@ -306,6 +307,7 @@ def run(overwrite: bool = False) -> int:
         if candidate is not None:
             candidates.append(candidate)
 
+    verify_candidates(corpus, candidates, GAP_DEFINITIONS, evidence)
     candidate_ids = {paper_id for candidate in candidates for paper_id in candidate["supporting_paper_ids"]}
     limitations = [
         "Evidence extraction is keyword-guided and limited to title/abstract corpus text.",
