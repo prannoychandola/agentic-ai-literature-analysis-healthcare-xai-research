@@ -15,6 +15,7 @@ import numpy as np
 from .config import PROJECT_ROOT
 from .embeddings import create_normalized_embeddings, load_sentence_transformer
 from .utils import require_outputs_available
+from .provenance import MANIFEST, fingerprint, write_manifest
 
 
 CORPUS_PATH = PROJECT_ROOT / "data" / "corpus.csv"
@@ -25,6 +26,7 @@ EMBEDDING_INDEX_PATH = OUTPUTS_DIR / "embedding_index.csv"
 ASSIGNMENTS_PATH = OUTPUTS_DIR / "cluster_assignments.csv"
 CLUSTERING_RESULTS_PATH = OUTPUTS_DIR / "clustering_results.json"
 OUTPUT_PATHS = (
+    PROJECT_ROOT / MANIFEST,
     EMBEDDINGS_PATH,
     EMBEDDING_INDEX_PATH,
     ASSIGNMENTS_PATH,
@@ -330,12 +332,15 @@ def run(overwrite: bool = False) -> int:
     """Create semantic embeddings and clustering artifacts when replacement is allowed."""
     require_outputs_available(OUTPUT_PATHS, overwrite=overwrite)
     set_reproducible_seeds()
+    corpus_digest = fingerprint(CORPUS_PATH)
     corpus = load_corpus()
     eligible_rows, texts = prepare_embedding_rows(corpus)
     model = load_embedding_model()
     embeddings = create_embeddings(model, texts)
-    save_embeddings(embeddings, eligible_rows)
     metrics, assignments, selected_k = evaluate_clusters(embeddings)
+    if corpus_digest != fingerprint(CORPUS_PATH):
+        fail("Corpus changed during clustering; no outputs were replaced.")
+    save_embeddings(embeddings, eligible_rows)
     save_assignments(eligible_rows, assignments[selected_k])
     save_results(
         metrics,
@@ -345,6 +350,9 @@ def run(overwrite: bool = False) -> int:
         embeddings.shape[1],
     )
     generate_figures(metrics, selected_k)
+    if corpus_digest != fingerprint(CORPUS_PATH):
+        fail("Corpus changed during output generation; manifest not replaced.")
+    write_manifest()
     print(
         f"Analysis complete: embedded {len(eligible_rows)} of {len(corpus)} papers; "
         f"selected K={selected_k}."

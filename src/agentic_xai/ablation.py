@@ -12,6 +12,8 @@ from typing import Any
 
 import numpy as np
 
+from .provenance import verify_manifest
+
 from .config import PROJECT_ROOT
 from .embeddings import create_normalized_embeddings, load_sentence_transformer
 from .utils import require_outputs_available
@@ -257,6 +259,7 @@ def run(overwrite: bool = False) -> int:
     """Run representation ablations when output replacement is explicit."""
     require_outputs_available(OUTPUT_PATHS, overwrite=overwrite)
     set_reproducible_seeds()
+    verify_manifest()
     corpus = load_corpus_rows()
     rows = [row for row in corpus if clean(row.get("abstract"))]
     if len(rows) != EXPECTED_ELIGIBLE_PAPERS:

@@ -14,6 +14,8 @@ from typing import Any
 
 import numpy as np
 
+from .provenance import verify_manifest
+
 from .config import PROJECT_ROOT
 
 
@@ -294,6 +296,7 @@ def run(overwrite: bool = False) -> int:
     papers_with_abstracts = sum(bool(clean(row.get("abstract"))) for row in corpus)
     if papers_with_abstracts != EXPECTED_ABSTRACT_COUNT:
         fail(f"Expected exactly {EXPECTED_ABSTRACT_COUNT} papers with abstracts; found {papers_with_abstracts}.")
+    verify_manifest()
     provenance = load_provenance()
     evidence = deduplicate_evidence(extract_evidence(corpus))
     candidates = []

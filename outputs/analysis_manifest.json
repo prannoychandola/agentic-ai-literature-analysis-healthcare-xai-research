@@ -1,0 +1,11 @@
+{
+  "algorithm": "sha256 (LF-normalized text)",
+  "files": {
+    "data/corpus.csv": "518cbac73dd57cfc4ec330e7556b665b745af384a0546534ee4f5b868b4eda0a",
+    "outputs/cluster_assignments.csv": "0ce3b0c77b95b11705034ce001a1991aa81b00bb981c7cb2d54b8cd4c242e871",
+    "outputs/clustering_results.json": "57f62f690fbf0eacabb2b53fe5e4c04cb47aebc746f2bb2c78006f727a3bcf9d",
+    "outputs/embedding_index.csv": "0320823d07a0f341ac583f2906c24f49048188510865fdcb83fe6b99927e8a17",
+    "outputs/embeddings.npy": "0d61ad1d1ca0f1c4c88c426c4bfa9eb0db28a3c932921f7bc66da1be7fe82fa3"
+  },
+  "schema_version": 1
+}

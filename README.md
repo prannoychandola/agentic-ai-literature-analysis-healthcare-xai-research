@@ -672,3 +672,5 @@ See the `LICENSE` file for more information.
 ### Safe retrieval refresh
 
 A refresh must retrieve the configured record count from both sources before replacing the existing corpus. Authentication failures are not retried via a fallback request, malformed provider responses fail explicitly, and partial results are retained only in the retrieval progress checkpoint. A failed or exhausted refresh returns a nonzero exit status. The checked-in case-study corpus and downstream analysis remain unchanged by these safeguards.
+
+**Artifact lineage:** `outputs/analysis_manifest.json` contains SHA-256 fingerprints of the corpus, embedding matrix, index, assignments and clustering metrics. Evaluation, ablation, stability and gap-analysis stages refuse stale or mixed inputs. The initial manifest fingerprints the existing checked-in artifacts (it does not claim a fresh model run). Future clustering runs update it only after successful output generation; text hashes normalize CRLF checkouts. A manifest detects accidental changes, not malicious tampering or scientific validity.

@@ -12,6 +12,8 @@ from typing import Any
 
 import numpy as np
 
+from .provenance import verify_manifest
+
 from .config import PROJECT_ROOT
 from .utils import require_outputs_available
 
@@ -235,6 +237,7 @@ def run(overwrite: bool = False) -> int:
     """Evaluate baseline representations when replacement is explicitly allowed."""
     require_outputs_available(OUTPUT_PATHS, overwrite=overwrite)
     set_reproducible_seeds()
+    verify_manifest()
     rows = load_eligible_corpus()
     embeddings = validate_embedding_alignment(rows)
     validate_configuration(len(rows))

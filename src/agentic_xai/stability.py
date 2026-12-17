@@ -13,6 +13,8 @@ from typing import Any
 
 import numpy as np
 
+from .provenance import verify_manifest
+
 from .config import PROJECT_ROOT
 
 
@@ -269,14 +271,15 @@ def generate_figures(metrics_by_seed: dict[int, list[dict[str, Any]]], versus_re
     plt.close(figure)
 
 
-def run() -> int:
+def run(overwrite: bool = False) -> int:
     existing = [path for path in OUTPUT_PATHS if path.exists()]
-    if existing:
+    if existing and not overwrite:
         fail(
-            "Stability outputs already exist; refusing to overwrite: "
+            "Stability outputs already exist; use --overwrite to replace: "
             + ", ".join(str(path) for path in existing)
         )
     set_reproducible_seeds()
+    verify_manifest()
     corpus_size = load_corpus_size()
     embeddings, index_rows = load_embeddings_and_index()
     validate_configuration(embeddings.shape[0])
