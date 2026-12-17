@@ -677,3 +677,25 @@ A refresh must retrieve the configured record count from both sources before rep
 
 **Evidence gate:** `python scripts/verify_evidence.py` audits the checked-in gap report without modifying it. It verifies paper IDs, titles, exact whitespace-normalized abstract quotes, minimum evidence counts, declared gap statements and theme/limitation rules, and exports deterministic character offsets and quote SHA-256 digests. The gap-generation stage calls the same gate before writing results. This detects fabricated passages and inconsistent rules; it does not establish semantic entailment, clinical validity, or that a potential gap is genuinely novel.
 
+
+### Offline clustering quality and evidence-scope audit
+
+Run against the checked-in, fingerprinted corpus and embeddings (no external model download):
+
+```bash
+python scripts/run_quality_audit.py --output-dir reports/quality-review-new
+```
+
+The command compares 49 configurations: seven approaches (ordinary K-Means, PCA-20 K-Means, cosine average/complete-linkage, Ward, centered K-Means, and nearest-neighbor spectral clustering), each for K=2–8. Every partition is scored using both Euclidean and cosine silhouette in the **same original normalized embedding space**, even when it is fitted on transformed features. Selection uses Euclidean silhouette and excludes partitions with any cluster smaller than 5% of the analyzed corpus. Ten fixed 80% subsamples are independently refitted to quantify sensitivity using ARI against the corresponding restricted full-corpus partition.
+
+Measured results are in [benchmarks/clustering-quality.json](benchmarks/clustering-quality.json) (including all candidates, input hashes, versions, and per-subsample ARIs):
+
+| Cohort / approach | Euclidean silhouette | Cosine silhouette | Mean subsample ARI |
+|---|---:|---:|---:|
+| All 175 abstracts, selected K-Means (K=2) | 0.0654 | 0.1208 | 0.7230 |
+| 96-paper title-scope subset, refitted K-Means (K=2) | 0.0764 | 0.1391 | 0.8062 |
+| Same 96-paper subset, selected complete cosine (K=2) | 0.0921 | 0.1713 | 0.3071 |
+
+No eligible alternative improved Euclidean silhouette on the complete corpus. The scope sensitivity experiment uses an explicit healthcare term in the title and an explanation term in the title or abstract; it is **not** an expert-screened corpus. Scores across the full and narrower cohorts are not directly comparable. The higher silhouette of complete-linkage on the narrower cohort comes with poor subsample stability, so it is not a justified replacement for the original clustering. The full-corpus ARI here measures sensitivity to omitted papers and refitting, unlike the earlier 0.9183 initialization-only ARI. All comparisons are exploratory; there is no held-out labelled theme corpus.
+
+The command also writes a new `evidence-review.csv` with each verified passage, paper title, gap statement, health/XAI signals, reasons for priority, and blank reviewer decision columns. Of the existing 96 references, 51 (31 unique papers) are prioritized because the document lacks a health/XAI signal or the title lacks a healthcare cue. A term match is not evidence of domain relevance or entailment, and a missing term is not proof of irrelevance. **No references were silently removed and zero expert decisions are claimed.** Review title/abstract/full text for domain fit, independently assess whether each exact quote supports its candidate gap (direct, partial, unsupported, uncertain), record notes, and reconcile disagreements before drawing a research conclusion. Use a fresh output directory to avoid overwriting reviewer work. Regenerate the quality report after refreshing the corpus; its input hashes intentionally detect stale benchmark artifacts.

@@ -1,0 +1,1694 @@
+{
+  "notice": "Exploratory same-corpus comparison; no ground-truth theme labels, no independent test corpus.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "n_papers": 175,
+  "embedding_dimensions": 384,
+  "policy": {
+    "methods": [
+      "kmeans",
+      "pca20_kmeans",
+      "average_cosine",
+      "complete_cosine",
+      "ward",
+      "centered_kmeans",
+      "spectral_knn"
+    ],
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "minimum_cluster_fraction": 0.05,
+    "selection": "Highest original-space Euclidean silhouette among eligible partitions; ties smaller K then method name.",
+    "stability": "ARI against the full partition restricted to the same 80% subset; refit from scratch.",
+    "subset_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99,
+      110
+    ]
+  },
+  "historical": {
+    "method": "historical_kmeans",
+    "k": 2,
+    "euclidean_silhouette": 0.06542618682930948,
+    "cosine_silhouette": 0.12080281898500939,
+    "cluster_sizes": [
+      67,
+      108
+    ],
+    "minimum_size_ok": true,
+    "subset_stability": {
+      "ari_values": [
+        0.44693289690832055,
+        0.6839586373152319,
+        0.7576553596992677,
+        0.8085885326345688,
+        0.6146534653465346,
+        1.0,
+        0.7074676229269403,
+        0.8878783221198664,
+        0.7081211658435762,
+        0.6145899029536583
+      ],
+      "mean_ari": 0.7229845905747965,
+      "std_ari": 0.1463324564719339,
+      "min_ari": 0.44693289690832055
+    }
+  },
+  "selected": {
+    "method": "kmeans",
+    "k": 2,
+    "euclidean_silhouette": 0.06542618682930948,
+    "cosine_silhouette": 0.12080281898500939,
+    "cluster_sizes": [
+      67,
+      108
+    ],
+    "minimum_size_ok": true,
+    "subset_stability": {
+      "ari_values": [
+        0.44693289690832055,
+        0.6839586373152319,
+        0.7576553596992677,
+        0.8085885326345688,
+        0.6146534653465346,
+        1.0,
+        0.7074676229269403,
+        0.8878783221198664,
+        0.7081211658435762,
+        0.6145899029536583
+      ],
+      "mean_ari": 0.7229845905747965,
+      "std_ari": 0.1463324564719339,
+      "min_ari": 0.44693289690832055
+    }
+  },
+  "all_candidates": [
+    {
+      "method": "kmeans",
+      "k": 2,
+      "euclidean_silhouette": 0.06542618682930948,
+      "cosine_silhouette": 0.12080281898500939,
+      "cluster_sizes": [
+        67,
+        108
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "kmeans",
+      "k": 3,
+      "euclidean_silhouette": 0.04152434247273226,
+      "cosine_silhouette": 0.07572918633556347,
+      "cluster_sizes": [
+        48,
+        61,
+        66
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "kmeans",
+      "k": 4,
+      "euclidean_silhouette": 0.0615177277795117,
+      "cosine_silhouette": 0.11243823955636158,
+      "cluster_sizes": [
+        18,
+        38,
+        48,
+        71
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "kmeans",
+      "k": 5,
+      "euclidean_silhouette": 0.05168789491287301,
+      "cosine_silhouette": 0.09648531254227079,
+      "cluster_sizes": [
+        20,
+        33,
+        34,
+        41,
+        47
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "kmeans",
+      "k": 6,
+      "euclidean_silhouette": 0.0396239902416897,
+      "cosine_silhouette": 0.07271710676062088,
+      "cluster_sizes": [
+        18,
+        19,
+        22,
+        35,
+        40,
+        41
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "kmeans",
+      "k": 7,
+      "euclidean_silhouette": 0.05048385749646022,
+      "cosine_silhouette": 0.0934576964492538,
+      "cluster_sizes": [
+        5,
+        12,
+        16,
+        18,
+        33,
+        37,
+        54
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "kmeans",
+      "k": 8,
+      "euclidean_silhouette": 0.04647059384856824,
+      "cosine_silhouette": 0.0838464840600164,
+      "cluster_sizes": [
+        4,
+        5,
+        12,
+        17,
+        18,
+        32,
+        42,
+        45
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 2,
+      "euclidean_silhouette": 0.06313277486355245,
+      "cosine_silhouette": 0.11671641653292365,
+      "cluster_sizes": [
+        67,
+        108
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 3,
+      "euclidean_silhouette": 0.045420990840289416,
+      "cosine_silhouette": 0.08292012455905241,
+      "cluster_sizes": [
+        57,
+        57,
+        61
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 4,
+      "euclidean_silhouette": 0.062065374291591736,
+      "cosine_silhouette": 0.11331504288038571,
+      "cluster_sizes": [
+        18,
+        37,
+        48,
+        72
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 5,
+      "euclidean_silhouette": 0.042968413064230736,
+      "cosine_silhouette": 0.07876827137275016,
+      "cluster_sizes": [
+        17,
+        35,
+        38,
+        39,
+        46
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 6,
+      "euclidean_silhouette": 0.04026711187336005,
+      "cosine_silhouette": 0.07347362175036387,
+      "cluster_sizes": [
+        17,
+        23,
+        27,
+        29,
+        34,
+        45
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 7,
+      "euclidean_silhouette": 0.04383739923340534,
+      "cosine_silhouette": 0.08093901371413612,
+      "cluster_sizes": [
+        12,
+        19,
+        19,
+        23,
+        31,
+        34,
+        37
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "pca20_kmeans",
+      "k": 8,
+      "euclidean_silhouette": 0.038347383893066626,
+      "cosine_silhouette": 0.06986674664095187,
+      "cluster_sizes": [
+        8,
+        11,
+        17,
+        17,
+        27,
+        29,
+        33,
+        33
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 2,
+      "euclidean_silhouette": 0.1853023400628793,
+      "cosine_silhouette": 0.32333591125308886,
+      "cluster_sizes": [
+        1,
+        174
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 3,
+      "euclidean_silhouette": 0.15421937008941844,
+      "cosine_silhouette": 0.2706783237777405,
+      "cluster_sizes": [
+        1,
+        1,
+        173
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 4,
+      "euclidean_silhouette": 0.14087951484652095,
+      "cosine_silhouette": 0.24773047975035029,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        172
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 5,
+      "euclidean_silhouette": 0.13538420055868702,
+      "cosine_silhouette": 0.238965832536804,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        2,
+        170
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 6,
+      "euclidean_silhouette": 0.11243432678955097,
+      "cosine_silhouette": 0.1981930049925201,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        169
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 7,
+      "euclidean_silhouette": 0.0890086069757557,
+      "cosine_silhouette": 0.15709596952883265,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        168
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "average_cosine",
+      "k": 8,
+      "euclidean_silhouette": 0.07316720877333598,
+      "cosine_silhouette": 0.12827903330307386,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        167
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "complete_cosine",
+      "k": 2,
+      "euclidean_silhouette": 0.04048860575571984,
+      "cosine_silhouette": 0.07506676846917017,
+      "cluster_sizes": [
+        66,
+        109
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "complete_cosine",
+      "k": 3,
+      "euclidean_silhouette": 0.03840488634954749,
+      "cosine_silhouette": 0.07111026925073095,
+      "cluster_sizes": [
+        2,
+        64,
+        109
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "complete_cosine",
+      "k": 4,
+      "euclidean_silhouette": 0.04013449196982892,
+      "cosine_silhouette": 0.07284261066371273,
+      "cluster_sizes": [
+        2,
+        10,
+        64,
+        99
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "complete_cosine",
+      "k": 5,
+      "euclidean_silhouette": 0.038653500904187725,
+      "cosine_silhouette": 0.07034268821128216,
+      "cluster_sizes": [
+        2,
+        3,
+        10,
+        61,
+        99
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "complete_cosine",
+      "k": 6,
+      "euclidean_silhouette": 0.0380001004096088,
+      "cosine_silhouette": 0.06853606142547315,
+      "cluster_sizes": [
+        2,
+        3,
+        10,
+        18,
+        61,
+        81
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "complete_cosine",
+      "k": 7,
+      "euclidean_silhouette": 0.04140432438087766,
+      "cosine_silhouette": 0.07528336977997943,
+      "cluster_sizes": [
+        2,
+        3,
+        7,
+        10,
+        18,
+        54,
+        81
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "complete_cosine",
+      "k": 8,
+      "euclidean_silhouette": 0.044243640182749205,
+      "cosine_silhouette": 0.08104162489909136,
+      "cluster_sizes": [
+        2,
+        3,
+        5,
+        7,
+        10,
+        13,
+        54,
+        81
+      ],
+      "minimum_size_ok": false
+    },
+    {
+      "method": "ward",
+      "k": 2,
+      "euclidean_silhouette": 0.05676953442734631,
+      "cosine_silhouette": 0.10246335474296558,
+      "cluster_sizes": [
+        48,
+        127
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "ward",
+      "k": 3,
+      "euclidean_silhouette": 0.05389893562994276,
+      "cosine_silhouette": 0.09789655471265873,
+      "cluster_sizes": [
+        39,
+        48,
+        88
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "ward",
+      "k": 4,
+      "euclidean_silhouette": 0.06199858345414243,
+      "cosine_silhouette": 0.11374236913046953,
+      "cluster_sizes": [
+        19,
+        20,
+        48,
+        88
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "ward",
+      "k": 5,
+      "euclidean_silhouette": 0.023841697936200994,
+      "cosine_silhouette": 0.042396072720911976,
+      "cluster_sizes": [
+        19,
+        20,
+        41,
+        47,
+        48
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "ward",
+      "k": 6,
+      "euclidean_silhouette": 0.007053182518352156,
+      "cosine_silhouette": 0.00787141239751869,
+      "cluster_sizes": [
+        19,
+        19,
+        20,
+        22,
+        47,
+        48
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "ward",
+      "k": 7,
+      "euclidean_silhouette": 0.008475281352438023,
+      "cosine_silhouette": 0.011136662038245211,
+      "cluster_sizes": [
+        17,
+        19,
+        19,
+        20,
+        22,
+        31,
+        47
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "ward",
+      "k": 8,
+      "euclidean_silhouette": 0.0034942707287571283,
+      "cosine_silhouette": 0.002817472169739929,
+      "cluster_sizes": [
+        17,
+        19,
+        19,
+        20,
+        22,
+        23,
+        24,
+        31
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 2,
+      "euclidean_silhouette": 0.060243792450002595,
+      "cosine_silhouette": 0.11203027124227134,
+      "cluster_sizes": [
+        76,
+        99
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 3,
+      "euclidean_silhouette": 0.03365766933498699,
+      "cosine_silhouette": 0.05823038235944099,
+      "cluster_sizes": [
+        45,
+        64,
+        66
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 4,
+      "euclidean_silhouette": 0.032131342439618855,
+      "cosine_silhouette": 0.057504715224328436,
+      "cluster_sizes": [
+        38,
+        40,
+        42,
+        55
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 5,
+      "euclidean_silhouette": 0.03593101150816461,
+      "cosine_silhouette": 0.06513666516445248,
+      "cluster_sizes": [
+        18,
+        36,
+        36,
+        40,
+        45
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 6,
+      "euclidean_silhouette": 0.029660590273775825,
+      "cosine_silhouette": 0.05284097226631085,
+      "cluster_sizes": [
+        17,
+        25,
+        28,
+        33,
+        35,
+        37
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 7,
+      "euclidean_silhouette": 0.02964694341020111,
+      "cosine_silhouette": 0.05375066009221443,
+      "cluster_sizes": [
+        16,
+        18,
+        22,
+        27,
+        28,
+        30,
+        34
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "centered_kmeans",
+      "k": 8,
+      "euclidean_silhouette": 0.03256252403404918,
+      "cosine_silhouette": 0.058853778506318316,
+      "cluster_sizes": [
+        13,
+        15,
+        17,
+        17,
+        21,
+        28,
+        31,
+        33
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 2,
+      "euclidean_silhouette": 0.05970463813371031,
+      "cosine_silhouette": 0.10977903114908107,
+      "cluster_sizes": [
+        53,
+        122
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 3,
+      "euclidean_silhouette": 0.04731283154314586,
+      "cosine_silhouette": 0.08651471120912307,
+      "cluster_sizes": [
+        36,
+        65,
+        74
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 4,
+      "euclidean_silhouette": 0.045522957174682924,
+      "cosine_silhouette": 0.08336183762282175,
+      "cluster_sizes": [
+        32,
+        34,
+        49,
+        60
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 5,
+      "euclidean_silhouette": 0.051208466499528406,
+      "cosine_silhouette": 0.09534998137056827,
+      "cluster_sizes": [
+        17,
+        24,
+        34,
+        41,
+        59
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 6,
+      "euclidean_silhouette": 0.04571999884344235,
+      "cosine_silhouette": 0.08582192579353627,
+      "cluster_sizes": [
+        13,
+        18,
+        24,
+        30,
+        34,
+        56
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 7,
+      "euclidean_silhouette": 0.04448517532543442,
+      "cosine_silhouette": 0.08264593867390423,
+      "cluster_sizes": [
+        13,
+        18,
+        22,
+        23,
+        24,
+        34,
+        41
+      ],
+      "minimum_size_ok": true
+    },
+    {
+      "method": "spectral_knn",
+      "k": 8,
+      "euclidean_silhouette": 0.04593784962471052,
+      "cosine_silhouette": 0.08514497414926375,
+      "cluster_sizes": [
+        10,
+        12,
+        15,
+        18,
+        20,
+        26,
+        26,
+        48
+      ],
+      "minimum_size_ok": true
+    }
+  ],
+  "input_hashes": {
+    "outputs/embeddings.npy": "0d61ad1d1ca0f1c4c88c426c4bfa9eb0db28a3c932921f7bc66da1be7fe82fa3",
+    "outputs/embedding_index.csv": "0320823d07a0f341ac583f2906c24f49048188510865fdcb83fe6b99927e8a17",
+    "outputs/cluster_assignments.csv": "0ce3b0c77b95b11705034ce001a1991aa81b00bb981c7cb2d54b8cd4c242e871",
+    "data/corpus.csv": "518cbac73dd57cfc4ec330e7556b665b745af384a0546534ee4f5b868b4eda0a"
+  },
+  "title_scope_sensitivity": {
+    "notice": "Exploratory lexical subset, not validated relevance labels; scores on different corpora are not directly comparable.",
+    "rule": "Healthcare term in title AND explanation-related term in title or abstract.",
+    "papers": 96,
+    "excluded": 79,
+    "comparison": {
+      "notice": "Exploratory same-corpus comparison; no ground-truth theme labels, no independent test corpus.",
+      "versions": {
+        "numpy": "2.3.5",
+        "scikit_learn": "1.8.0"
+      },
+      "n_papers": 96,
+      "embedding_dimensions": 384,
+      "policy": {
+        "methods": [
+          "kmeans",
+          "pca20_kmeans",
+          "average_cosine",
+          "complete_cosine",
+          "ward",
+          "centered_kmeans",
+          "spectral_knn"
+        ],
+        "k_values": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "minimum_cluster_fraction": 0.05,
+        "selection": "Highest original-space Euclidean silhouette among eligible partitions; ties smaller K then method name.",
+        "stability": "ARI against the full partition restricted to the same 80% subset; refit from scratch.",
+        "subset_seeds": [
+          11,
+          22,
+          33,
+          44,
+          55,
+          66,
+          77,
+          88,
+          99,
+          110
+        ]
+      },
+      "historical": {
+        "method": "scope_refit_kmeans",
+        "k": 2,
+        "euclidean_silhouette": 0.0763875783075955,
+        "cosine_silhouette": 0.13914193917529552,
+        "cluster_sizes": [
+          48,
+          48
+        ],
+        "minimum_size_ok": true,
+        "subset_stability": {
+          "ari_values": [
+            0.42616349306793994,
+            0.8463135189439549,
+            0.9473595552935231,
+            0.7978890635526611,
+            0.46137491141034725,
+            0.9473551990897068,
+            0.8961237767207917,
+            0.8961257720381808,
+            0.8961218836565097,
+            0.947364532929487
+          ],
+          "mean_ari": 0.8062191706703101,
+          "std_ari": 0.18682809253647725,
+          "min_ari": 0.42616349306793994
+        }
+      },
+      "selected": {
+        "method": "complete_cosine",
+        "k": 2,
+        "euclidean_silhouette": 0.09210144481277532,
+        "cosine_silhouette": 0.17128722291533197,
+        "cluster_sizes": [
+          17,
+          79
+        ],
+        "minimum_size_ok": true,
+        "subset_stability": {
+          "ari_values": [
+            -0.05881382690449822,
+            0.27642101910386996,
+            -0.009237875288683603,
+            0.23548985502088607,
+            -0.013017442591545175,
+            0.5429571474390261,
+            0.515843119875914,
+            0.4010497443600637,
+            0.5900047473134522,
+            0.5900047473134522
+          ],
+          "mean_ari": 0.3070701235641938,
+          "std_ari": 0.24710442966164087,
+          "min_ari": -0.05881382690449822
+        }
+      },
+      "all_candidates": [
+        {
+          "method": "kmeans",
+          "k": 2,
+          "euclidean_silhouette": 0.0763875783075955,
+          "cosine_silhouette": 0.13914193917529552,
+          "cluster_sizes": [
+            48,
+            48
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "kmeans",
+          "k": 3,
+          "euclidean_silhouette": 0.08409267695343214,
+          "cosine_silhouette": 0.15452136693036025,
+          "cluster_sizes": [
+            19,
+            30,
+            47
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "kmeans",
+          "k": 4,
+          "euclidean_silhouette": 0.07945309725705806,
+          "cosine_silhouette": 0.14406229413877752,
+          "cluster_sizes": [
+            4,
+            22,
+            29,
+            41
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "kmeans",
+          "k": 5,
+          "euclidean_silhouette": 0.02916389260465736,
+          "cosine_silhouette": 0.0509393995305444,
+          "cluster_sizes": [
+            3,
+            4,
+            18,
+            29,
+            42
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "kmeans",
+          "k": 6,
+          "euclidean_silhouette": 0.06943331064777238,
+          "cosine_silhouette": 0.12781448890705271,
+          "cluster_sizes": [
+            1,
+            4,
+            10,
+            17,
+            22,
+            42
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "kmeans",
+          "k": 7,
+          "euclidean_silhouette": 0.06577767793404797,
+          "cosine_silhouette": 0.12232779529197102,
+          "cluster_sizes": [
+            2,
+            3,
+            3,
+            4,
+            22,
+            28,
+            34
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "kmeans",
+          "k": 8,
+          "euclidean_silhouette": 0.06787930487874443,
+          "cosine_silhouette": 0.12010266681785835,
+          "cluster_sizes": [
+            1,
+            1,
+            2,
+            2,
+            17,
+            18,
+            19,
+            36
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 2,
+          "euclidean_silhouette": 0.07546510644735104,
+          "cosine_silhouette": 0.13774543791671523,
+          "cluster_sizes": [
+            47,
+            49
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 3,
+          "euclidean_silhouette": 0.08241338961584325,
+          "cosine_silhouette": 0.15093348929459888,
+          "cluster_sizes": [
+            21,
+            30,
+            45
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 4,
+          "euclidean_silhouette": 0.06805278389341986,
+          "cosine_silhouette": 0.12350816503654921,
+          "cluster_sizes": [
+            10,
+            19,
+            31,
+            36
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 5,
+          "euclidean_silhouette": 0.05247026834183466,
+          "cosine_silhouette": 0.0975840837020646,
+          "cluster_sizes": [
+            9,
+            13,
+            15,
+            29,
+            30
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 6,
+          "euclidean_silhouette": 0.06445968323786753,
+          "cosine_silhouette": 0.11978687415981988,
+          "cluster_sizes": [
+            2,
+            4,
+            5,
+            21,
+            31,
+            33
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 7,
+          "euclidean_silhouette": 0.0778460242049968,
+          "cosine_silhouette": 0.1386815261592453,
+          "cluster_sizes": [
+            2,
+            4,
+            4,
+            7,
+            18,
+            23,
+            38
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "pca20_kmeans",
+          "k": 8,
+          "euclidean_silhouette": 0.07351016138422074,
+          "cosine_silhouette": 0.13071490628519125,
+          "cluster_sizes": [
+            2,
+            4,
+            4,
+            5,
+            7,
+            16,
+            24,
+            34
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 2,
+          "euclidean_silhouette": 0.19946080970075028,
+          "cosine_silhouette": 0.3470837199872709,
+          "cluster_sizes": [
+            2,
+            94
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 3,
+          "euclidean_silhouette": 0.18165582321960727,
+          "cosine_silhouette": 0.31859431224472834,
+          "cluster_sizes": [
+            2,
+            2,
+            92
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 4,
+          "euclidean_silhouette": 0.14576627038754872,
+          "cosine_silhouette": 0.25758446656510897,
+          "cluster_sizes": [
+            1,
+            2,
+            2,
+            91
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 5,
+          "euclidean_silhouette": 0.13674023070781433,
+          "cosine_silhouette": 0.2416531480432598,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            2,
+            91
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 6,
+          "euclidean_silhouette": 0.13129576069315188,
+          "cosine_silhouette": 0.23164777645417386,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            91
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 7,
+          "euclidean_silhouette": 0.10001798653058659,
+          "cosine_silhouette": 0.175817136153008,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            90
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "average_cosine",
+          "k": 8,
+          "euclidean_silhouette": 0.08913298563142573,
+          "cosine_silhouette": 0.1582151255036176,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            87
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "complete_cosine",
+          "k": 2,
+          "euclidean_silhouette": 0.09210144481277532,
+          "cosine_silhouette": 0.17128722291533197,
+          "cluster_sizes": [
+            17,
+            79
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "complete_cosine",
+          "k": 3,
+          "euclidean_silhouette": 0.07689233981110484,
+          "cosine_silhouette": 0.14611440869158424,
+          "cluster_sizes": [
+            8,
+            9,
+            79
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "complete_cosine",
+          "k": 4,
+          "euclidean_silhouette": 0.033234260376421354,
+          "cosine_silhouette": 0.05997318422905881,
+          "cluster_sizes": [
+            8,
+            9,
+            24,
+            55
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "complete_cosine",
+          "k": 5,
+          "euclidean_silhouette": 0.03284012511819626,
+          "cosine_silhouette": 0.059459194357434124,
+          "cluster_sizes": [
+            2,
+            8,
+            9,
+            24,
+            53
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "complete_cosine",
+          "k": 6,
+          "euclidean_silhouette": 0.03142383982832819,
+          "cosine_silhouette": 0.05776188993064859,
+          "cluster_sizes": [
+            2,
+            2,
+            6,
+            9,
+            24,
+            53
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "complete_cosine",
+          "k": 7,
+          "euclidean_silhouette": 0.03745151541923206,
+          "cosine_silhouette": 0.0696547177253307,
+          "cluster_sizes": [
+            2,
+            2,
+            3,
+            6,
+            6,
+            24,
+            53
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "complete_cosine",
+          "k": 8,
+          "euclidean_silhouette": 0.04503406243307667,
+          "cosine_silhouette": 0.08388761279846961,
+          "cluster_sizes": [
+            2,
+            2,
+            3,
+            6,
+            6,
+            24,
+            25,
+            28
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "ward",
+          "k": 2,
+          "euclidean_silhouette": 0.06634661121670117,
+          "cosine_silhouette": 0.1195952493955929,
+          "cluster_sizes": [
+            30,
+            66
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "ward",
+          "k": 3,
+          "euclidean_silhouette": 0.06741359883886332,
+          "cosine_silhouette": 0.1219387829650208,
+          "cluster_sizes": [
+            10,
+            30,
+            56
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "ward",
+          "k": 4,
+          "euclidean_silhouette": 0.034380325422501475,
+          "cosine_silhouette": 0.06162817044218302,
+          "cluster_sizes": [
+            10,
+            27,
+            29,
+            30
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "ward",
+          "k": 5,
+          "euclidean_silhouette": 0.04131441062704506,
+          "cosine_silhouette": 0.07338545283492011,
+          "cluster_sizes": [
+            4,
+            6,
+            27,
+            29,
+            30
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "ward",
+          "k": 6,
+          "euclidean_silhouette": 0.04240841510849897,
+          "cosine_silhouette": 0.07671670563141715,
+          "cluster_sizes": [
+            4,
+            6,
+            9,
+            20,
+            27,
+            30
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "ward",
+          "k": 7,
+          "euclidean_silhouette": 0.04699588310989374,
+          "cosine_silhouette": 0.08496723736694252,
+          "cluster_sizes": [
+            4,
+            6,
+            6,
+            9,
+            20,
+            24,
+            27
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "ward",
+          "k": 8,
+          "euclidean_silhouette": 0.05657281968991621,
+          "cosine_silhouette": 0.10103592671818173,
+          "cluster_sizes": [
+            2,
+            2,
+            6,
+            6,
+            9,
+            20,
+            24,
+            27
+          ],
+          "minimum_size_ok": false
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 2,
+          "euclidean_silhouette": 0.07432795342432781,
+          "cosine_silhouette": 0.13579834932543963,
+          "cluster_sizes": [
+            46,
+            50
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 3,
+          "euclidean_silhouette": 0.07659948427577036,
+          "cosine_silhouette": 0.14079992582826117,
+          "cluster_sizes": [
+            27,
+            29,
+            40
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 4,
+          "euclidean_silhouette": 0.05526151213754756,
+          "cosine_silhouette": 0.10020939798480773,
+          "cluster_sizes": [
+            14,
+            22,
+            29,
+            31
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 5,
+          "euclidean_silhouette": 0.062254329801889836,
+          "cosine_silhouette": 0.11292816695935644,
+          "cluster_sizes": [
+            12,
+            13,
+            16,
+            20,
+            35
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 6,
+          "euclidean_silhouette": 0.050898822208898,
+          "cosine_silhouette": 0.09328812621759137,
+          "cluster_sizes": [
+            9,
+            10,
+            15,
+            16,
+            16,
+            30
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 7,
+          "euclidean_silhouette": 0.015429474705084338,
+          "cosine_silhouette": 0.025894806703551796,
+          "cluster_sizes": [
+            9,
+            10,
+            14,
+            14,
+            15,
+            15,
+            19
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "centered_kmeans",
+          "k": 8,
+          "euclidean_silhouette": 0.02341203377156262,
+          "cosine_silhouette": 0.040936925824798395,
+          "cluster_sizes": [
+            5,
+            6,
+            8,
+            12,
+            13,
+            14,
+            18,
+            20
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 2,
+          "euclidean_silhouette": 0.07137861007626042,
+          "cosine_silhouette": 0.12976588382307275,
+          "cluster_sizes": [
+            31,
+            65
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 3,
+          "euclidean_silhouette": 0.07927559912707166,
+          "cosine_silhouette": 0.14596926196922513,
+          "cluster_sizes": [
+            15,
+            30,
+            51
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 4,
+          "euclidean_silhouette": 0.03924823519669594,
+          "cosine_silhouette": 0.07324672397773574,
+          "cluster_sizes": [
+            13,
+            21,
+            30,
+            32
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 5,
+          "euclidean_silhouette": 0.03818351755910675,
+          "cosine_silhouette": 0.0708286001092193,
+          "cluster_sizes": [
+            9,
+            13,
+            21,
+            25,
+            28
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 6,
+          "euclidean_silhouette": 0.0426930468486079,
+          "cosine_silhouette": 0.07809988396157597,
+          "cluster_sizes": [
+            9,
+            12,
+            13,
+            15,
+            20,
+            27
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 7,
+          "euclidean_silhouette": 0.03447764288481616,
+          "cosine_silhouette": 0.06311993767975362,
+          "cluster_sizes": [
+            8,
+            9,
+            9,
+            10,
+            17,
+            20,
+            23
+          ],
+          "minimum_size_ok": true
+        },
+        {
+          "method": "spectral_knn",
+          "k": 8,
+          "euclidean_silhouette": 0.032400683671951626,
+          "cosine_silhouette": 0.05599918217911457,
+          "cluster_sizes": [
+            5,
+            7,
+            9,
+            10,
+            12,
+            13,
+            17,
+            23
+          ],
+          "minimum_size_ok": true
+        }
+      ]
+    },
+    "included_paper_ids": [
+      "03a9540aa71ee8921d7656e0a78eb08a64f68a94",
+      "6cc7bcd5f0a3fc408c5f4fa97fe638ef03dd7fab",
+      "3b54c7037005fbb4e827e8787a024dd18e0dd619",
+      "747ce5b1d0178cb08dcf48e43f738f1476876ed5",
+      "a7cba054110883abe703bb759e869e297e90c7f4",
+      "e78cb101db209a389485792a06c3ec4e86ccc1c8",
+      "f975e61108df93736dc63e50b4a132b7023b0ccd",
+      "1d5831e7b535d4a26efcc730c92bf6e964d602ba",
+      "946485ed9eba9af9528ef9bbc5ccac97346f12f0",
+      "068186a0da96ce2c1437a971d08817dd54980116",
+      "a1b5e4b4a430058e33498e4d842734344d1fb7f9",
+      "11208cbc06ce190e0821cef5182584b17cc19f15",
+      "1fa9eac98094fce735727c4ff0391448a4038b97",
+      "4d97eefb9efbc39f91922337a90403eb88c2ace7",
+      "47ead100d2f049e0b32fd1a449e23d10176a8c38",
+      "2a0f189edcf522d8568f8fbe32373a17cb77cb57",
+      "856df8680f47da9b267b896fcdfdf0fb010f73e4",
+      "682d9147abcd9a7b1bd536dcdbf2319a75529c54",
+      "bb9959d715b8933b2036b94513122f1f9cbbe355",
+      "0024c33a8cca7175b92880b8c47940deeb05e87c",
+      "c3f6a0e8e2468f1baa1aafc689d6acc0a710f82e",
+      "684b28b91706535fc89a17f02d69945a01200315",
+      "e42c6be8fc7e128956273bd7d8ce32dc14c536ef",
+      "52053dc5883fdc2259b210277fd2f0cfb8363cbf",
+      "6239b56d3d45936b4bd5fa4363f43783ccf71e01",
+      "3f0ec5aacbe55fa4535a522b747e5211447f8ffc",
+      "7fe0c1515d951bbe77e5c12eb436f5a91fc5931f",
+      "700b8298d20cd34305d76e12bc94948fd4522b53",
+      "ffe1458418ba93a2ea08ebabd52b21c8dba31549",
+      "839957c7c3911d462f7698a6e5a9ca0d5718e100",
+      "19de417754f10ccdfe45c113c75044afe21fa992",
+      "bec1eac7ade48f5a9e40d05ce95a54e272eecfb0",
+      "f28f5b4c67b18be74aa3b48659031eb1e31443fa",
+      "1c9f96e44e7138049b53ff9cfe593b7f95f44f53",
+      "5ad794b62328294f7a86890a1fd4f4c53e7d3037",
+      "11112229889edb04633731b4f218a8d56e2a15ee",
+      "1e31e2132c1bb8aea8ecb4f2fb735a8901c5b943",
+      "59e6f76680499eb87e53c37daed00f4baa166c28",
+      "7a09e21059f00d8f5e4b7b2228bf1700c188a263",
+      "ac445ef80fc8f5a219d32706bc79d5f634d67d92",
+      "05aae448e22849d56418fefb06ca810836e27a69",
+      "a84c5c27b776ca636f2c5ed120e8fcf7669224b0",
+      "33158e438cc21757869cdb447bcd03af7b79f7e9",
+      "c336299b31ff2c667d6025afd09e0ece6544ddc8",
+      "1943a5ed302536d88b93c8a7a593bd60775bb6bf",
+      "f3f2a38d41b098f93f7fc6a25067f1b44ebe4a59",
+      "eac396535483234223fc3e71dd3e53168ed9b5bd",
+      "044a0ddac6aaeaa518e79a1bbab929a97a6c9994",
+      "8c28559672361149bf314804e22ed953bfebb6b8",
+      "10b694d0ba5bd4537de36f4d113f68627b8b2691",
+      "fe70262ce7e8d2f8c753315fee8fefadcacbf569",
+      "20f2277a87abb669f55fe3fa67b0d61e036c5552",
+      "4785f055980c9b7188b481133eeb2348dca39853",
+      "d499aef63ad41295dd9f164d880f617610da1c1c",
+      "77d942cfa2d4b9266080258943048825e7449ad2",
+      "cd537c93acca44e3962c5246d1b15cb5ea132f9a",
+      "9cf5bf7847155c32c075449fdccfd7f2afe17219",
+      "734bd61cc2736a8ce0daa45e7d6c868cbdb59fa1",
+      "2604.16340",
+      "2410.18725",
+      "2102.01116",
+      "2308.09380",
+      "2605.02903",
+      "2412.01829",
+      "2212.07058",
+      "2006.13427",
+      "2402.07915",
+      "2407.17165",
+      "2410.00366",
+      "2011.03195",
+      "2506.13904",
+      "2105.12497",
+      "2508.05753",
+      "2404.12832",
+      "2606.26202",
+      "2504.08552",
+      "2401.17511",
+      "2412.17527",
+      "2312.10696",
+      "2102.01998",
+      "2309.00252",
+      "2509.16685",
+      "2403.09410",
+      "2403.04130",
+      "2109.15125",
+      "2403.09752",
+      "2205.04599",
+      "2404.03892",
+      "2504.04549",
+      "2308.11446",
+      "2011.04049",
+      "2311.14139",
+      "2307.07603",
+      "2506.07228",
+      "2306.11985",
+      "2503.06463"
+    ]
+  },
+  "scope_review": {
+    "references": 96,
+    "scope_review_references": 51,
+    "scope_review_papers": 31,
+    "routine_review_references": 45,
+    "reviewed_references": 0,
+    "notice": "Keyword signals prioritize manual domain/entailment review; they do not establish relevance or novelty."
+  }
+}
