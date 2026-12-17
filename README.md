@@ -699,3 +699,33 @@ Measured results are in [benchmarks/clustering-quality.json](benchmarks/clusteri
 No eligible alternative improved Euclidean silhouette on the complete corpus. The scope sensitivity experiment uses an explicit healthcare term in the title and an explanation term in the title or abstract; it is **not** an expert-screened corpus. Scores across the full and narrower cohorts are not directly comparable. The higher silhouette of complete-linkage on the narrower cohort comes with poor subsample stability, so it is not a justified replacement for the original clustering. The full-corpus ARI here measures sensitivity to omitted papers and refitting, unlike the earlier 0.9183 initialization-only ARI. All comparisons are exploratory; there is no held-out labelled theme corpus.
 
 The command also writes a new `evidence-review.csv` with each verified passage, paper title, gap statement, health/XAI signals, reasons for priority, and blank reviewer decision columns. Of the existing 96 references, 51 (31 unique papers) are prioritized because the document lacks a health/XAI signal or the title lacks a healthcare cue. A term match is not evidence of domain relevance or entailment, and a missing term is not proof of irrelevance. **No references were silently removed and zero expert decisions are claimed.** Review title/abstract/full text for domain fit, independently assess whether each exact quote supports its candidate gap (direct, partial, unsupported, uncertain), record notes, and reconcile disagreements before drawing a research conclusion. Use a fresh output directory to avoid overwriting reviewer work. Regenerate the quality report after refreshing the corpus; its input hashes intentionally detect stale benchmark artifacts.
+
+### Limitation-passage clustering and independent review workflow
+
+The full-abstract clusters organize paper topics. A separate offline experiment instead clusters verified limitation/future-work **passages**, collapsing repeated gap references only within the same paper and quote while preserving all candidate-gap links. Run:
+
+```bash
+python scripts/run_passage_benchmark.py --output reports/passage-clustering.json
+```
+
+The [measured report](benchmarks/passage-clustering.json) contains 84 distinct verified passages from 64 papers (96 candidate references before deduplication). Three representations (word TF-IDF, character TF-IDF, and 20-dimensional word LSA) are compared for K=2–6, with all partitions evaluated using the same mean word/character cosine-distance reference. The baseline projects each paper's original cluster ID onto its passages; this makes the two K=2 scores comparable on the **same passages and distance definition**. The scores do not compare to the earlier whole-paper MiniLM silhouette.
+
+| Partition on 84 identical passages | Lexical cosine silhouette | 80% paper-group refit ARI |
+|---|---:|---:|
+| Original paper clusters projected to passages (K=2) | 0.0020 | — |
+| Selected character TF-IDF K-Means (K=2) | 0.0183 | 0.2667 |
+
+The selected passage partition improves lexical separation relative to the paper projection, but separation and grouped stability are still poor. The report stores all 15 tested configurations, cluster descriptions, immutable passage IDs, source/quote hashes, and assignment lists; matched gap terms are not used as independent target labels. The paper-group resampling refits the representation and clustering instead of leaking multiple passages from the same source across a sampling boundary. No new transformer embedding model was downloaded or benchmarked; the comparison is offline lexical/LSA only. Neither resulting partition establishes a true research-gap category.
+
+For genuine domain/support review, generate the canonical CSV using `run_quality_audit.py`. Copy `evidence-review.csv` into two independent reviewer files. Each reviewer fills only:
+- `reviewer_domain_decision`: relevant, irrelevant, or uncertain;
+- `reviewer_support_decision`: direct, partial, unsupported, or uncertain;
+- `reviewer_notes`: optional rationale.
+
+Keep all rows and immutable source fields unchanged; unfinished decisions remain blank. Compare once both independent reviews are available:
+
+```bash
+python scripts/compare_reviews.py --review-a reports/reviewer-a.csv --review-b reports/reviewer-b.csv --reviewer-a R1 --reviewer-b R2 --output reports/review-agreement.json
+```
+
+The tool rejects altered/duplicate/missing source rows and identical reviewer identities/files, computes paired observed agreement and Cohen's kappa separately for domain and support, and exports pending, uncertain, conflicting and agreed relevant/direct decisions for adjudication. Kappa is null when undefined; blanks do not count as agreement. The code does not establish that reviewers are independent or qualified; those conditions must be ensured by the research team. **No human review decisions or agreement scores are currently claimed.**
