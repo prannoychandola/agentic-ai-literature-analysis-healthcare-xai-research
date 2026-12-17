@@ -3,6 +3,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from agentic_xai import retrieval
 from agentic_xai.retrieval import RateLimiter, deduplicate_records, request_with_retry
 
 
@@ -45,6 +46,37 @@ class RequestRetryTests(unittest.TestCase):
         self.assertIsNone(response)
         self.assertEqual(session.get.call_count, 1)
         self.assertEqual(failures["test"]["http_status"], 403)
+
+
+class SourceFailureTests(unittest.TestCase):
+    @patch.object(retrieval, "save_progress")
+    def test_invalid_payload_does_not_enter_corpus(self, progress):
+        session = Mock()
+        session.get.return_value = Mock(status_code=200, json=Mock(return_value=[]))
+        raw, status = [], {}
+        retrieval.retrieve_semantic_scholar(session, raw, status, "start", "test-key")
+        self.assertEqual(raw, [])
+        self.assertEqual(status["semantic_scholar"]["status"], "failed")
+
+    @patch.object(retrieval, "save_progress")
+    def test_authorization_failure_does_not_try_fallback(self, progress):
+        session = Mock()
+        session.get.return_value = Mock(status_code=403)
+        raw, status = [], {}
+        retrieval.retrieve_semantic_scholar(session, raw, status, "start", "test-key")
+        self.assertEqual(session.get.call_count, 1)
+        self.assertEqual(status["semantic_scholar"]["status"], "failed")
+
+    @patch.object(retrieval, "save_progress")
+    @patch.object(retrieval, "write_csv")
+    @patch.object(retrieval, "retrieve_arxiv")
+    @patch.object(retrieval, "retrieve_semantic_scholar")
+    @patch.object(retrieval, "get_semantic_scholar_api_key", return_value="test-key")
+    @patch.object(retrieval, "get_arxiv_contact_email", return_value="test@example.test")
+    def test_incomplete_run_preserves_corpus(self, email, key, scholar, arxiv, write, progress):
+        self.assertEqual(retrieval.run(overwrite=True), 1)
+        write.assert_not_called()
+        progress.assert_called_once()
 
 
 if __name__ == "__main__":

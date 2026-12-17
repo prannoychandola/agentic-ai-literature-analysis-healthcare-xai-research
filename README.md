@@ -668,3 +668,7 @@ See the `LICENSE` file for more information.
 ⭐ If you found this project useful, consider giving it a star on GitHub.
 
 </div>
+
+### Safe retrieval refresh
+
+A refresh must retrieve the configured record count from both sources before replacing the existing corpus. Authentication failures are not retried via a fallback request, malformed provider responses fail explicitly, and partial results are retained only in the retrieval progress checkpoint. A failed or exhausted refresh returns a nonzero exit status. The checked-in case-study corpus and downstream analysis remain unchanged by these safeguards.

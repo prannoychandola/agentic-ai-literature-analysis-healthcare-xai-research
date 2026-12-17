@@ -161,7 +161,7 @@ def request_with_retry(
             if attempt >= MAX_RETRIES:
                 failures[source] = {
                     "status": "failed",
-                    "error": f"request error after retries: {exc}",
+                    "error": f"request error after retries: {type(exc).__name__}",
                 }
                 return None
             time.sleep(min(60.0, 2**attempt))
@@ -342,6 +342,8 @@ def retrieve_semantic_scholar(
                     page_limit = candidate_limit
                     field_selection = candidate_fields
                     break
+                if request_failures.get(source, {}).get("http_status") in {401, 403}:
+                    break
             if response is None:
                 status.update(
                     {
@@ -362,9 +364,20 @@ def retrieve_semantic_scholar(
                 save_progress(raw_records, source_status, started_at)
                 return
 
-            page = payload.get("data") or []
-            for item in page:
-                raw_records.append(semantic_scholar_record(item))
+            page = payload.get("data") if isinstance(payload, dict) else None
+            if not isinstance(page, list):
+                status.update(status="failed", error="Expected a JSON object containing a data list")
+                save_progress(raw_records, source_status, started_at)
+                return
+            try:
+                records = [semantic_scholar_record(item) for item in page]
+                if any(not record["paper_id"] or not record["title"] for record in records):
+                    raise ValueError("missing paper ID or title")
+            except (AttributeError, TypeError, ValueError):
+                status.update(status="failed", error="Malformed Semantic Scholar paper record")
+                save_progress(raw_records, source_status, started_at)
+                return
+            raw_records.extend(records[:remaining])
             status["retrieved"] = len(
                 [r for r in raw_records if r["source"] == source]
             )
@@ -377,7 +390,7 @@ def retrieve_semantic_scholar(
             if not page or len(page) < page_limit:
                 break
             offset += len(page)
-    status["status"] = "completed"
+    status["status"] = "completed" if status["retrieved"] == TARGET_PER_SOURCE else "incomplete"
     save_progress(raw_records, source_status, started_at)
 
 
@@ -405,10 +418,12 @@ def retrieve_arxiv(
     for query in ARXIV_QUERIES:
         start = 0
         while len([r for r in raw_records if r["source"] == source]) < TARGET_PER_SOURCE:
+            remaining = TARGET_PER_SOURCE - len([r for r in raw_records if r["source"] == source])
+            page_limit = min(ARXIV_PAGE_SIZE, remaining)
             params = {
                 "search_query": query,
                 "start": start,
-                "max_results": ARXIV_PAGE_SIZE,
+                "max_results": page_limit,
                 "sortBy": "relevance",
                 "sortOrder": "descending",
             }
@@ -435,17 +450,23 @@ def retrieve_arxiv(
                 return
 
             entries = root.findall(f"{{{namespace}}}entry")
-            for entry in entries:
-                raw_records.append(arxiv_record(entry, namespace))
+            records = [arxiv_record(entry, namespace) for entry in entries]
+            if root.tag != f"{{{namespace}}}feed" or any(
+                not record["paper_id"] or not record["title"] for record in records
+            ):
+                status.update(status="failed", error="Malformed arXiv Atom response")
+                save_progress(raw_records, source_status, started_at)
+                return
+            raw_records.extend(records[:remaining])
             status["retrieved"] = len(
                 [r for r in raw_records if r["source"] == source]
             )
             status["pages"] = status.get("pages", 0) + 1
             save_progress(raw_records, source_status, started_at)
-            if not entries or len(entries) < ARXIV_PAGE_SIZE:
+            if not entries or len(entries) < page_limit:
                 break
             start += len(entries)
-    status["status"] = "completed"
+    status["status"] = "completed" if status["retrieved"] == TARGET_PER_SOURCE else "incomplete"
     save_progress(raw_records, source_status, started_at)
 
 
@@ -515,8 +536,8 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
     groups: dict[int, list[dict[str, Any]]] = {}
     for index, record in enumerate(records):
         groups.setdefault(find(index), []).append(record)
-    ordered_groups = sorted(groups.values(), key=lambda group: min(records.index(item) for item in group))
-    selected = [max(group, key=record_completeness) for group in ordered_groups]
+    # Groups were inserted at their first original record, preserving corpus order.
+    selected = [max(group, key=record_completeness) for group in groups.values()]
     return selected, len(records) - len(selected)
 def write_csv(path: Path, rows: list[dict[str, Any]], fields: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -597,21 +618,23 @@ def run(overwrite: bool = False) -> int:
     started_at = utc_now()
     raw_records: list[dict[str, Any]] = []
     source_status: dict[str, Any] = {}
-    session = requests.Session()
-    retrieve_semantic_scholar(
-        session,
-        raw_records,
-        source_status,
-        started_at,
-        get_semantic_scholar_api_key(),
-    )
-    retrieve_arxiv(
-        session,
-        raw_records,
-        source_status,
-        started_at,
-        get_arxiv_contact_email(),
-    )
+    with requests.Session() as session:
+        retrieve_semantic_scholar(
+            session, raw_records, source_status, started_at, get_semantic_scholar_api_key(),
+        )
+        retrieve_arxiv(
+            session, raw_records, source_status, started_at, get_arxiv_contact_email(),
+        )
+
+    counts = Counter(record["source"] for record in raw_records)
+    if any(
+        source_status.get(source, {}).get("status") != "completed"
+        or counts[source] != TARGET_PER_SOURCE
+        for source in ("semantic_scholar", "arxiv")
+    ):
+        save_progress(raw_records, source_status, started_at)
+        print("Retrieval incomplete; existing corpus and study artifacts were not replaced.", file=sys.stderr)
+        return 1
 
     deduplicated, duplicates_removed = deduplicate_records(raw_records)
     accepted, rejected = screen_records(deduplicated)
