@@ -1,10 +1,10 @@
- <div align="center">
+<div align="center">
 
-# 🧠 Agentic AI for Automated Literature Analysis and Research-Gap Identification
+# Healthcare XAI — Agentic Literature Analysis and Evidence Review
 
 [![Tests](https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research/actions/workflows/tests.yml)
 
-### A Modular AI-Assisted Framework for Healthcare Explainable Artificial Intelligence (XAI)
+### Reproducible literature retrieval, thematic analysis and evidence-linked hypothesis generation
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
 ![Sentence Transformers](https://img.shields.io/badge/Sentence--Transformers-Embeddings-orange)
@@ -17,7 +17,22 @@
 
 ---
 
-# 📖 Overview
+## Project at a glance
+
+| Dimension | Implementation / measured result |
+| --- | --- |
+| Corpus | 187 unique papers; 175 usable abstracts |
+| Representation | 384-dimensional normalized MiniLM embeddings; TF-IDF and SVD baselines |
+| Thematic separation | Best full-corpus Euclidean silhouette 0.0654 (K=2); weak global separation |
+| Robustness | 8 initialization seeds; separate 49-configuration clustering quality audit and grouped refits |
+| Evidence audit | 96 candidate references, 84 distinct verified limitation passages from 64 papers |
+| Review workflow | Immutable quote/paper identifiers, source hashes, two-reviewer CSV comparison and adjudication outputs |
+
+**Start here:** [Methodology](docs/methodology.md) · [Clustering quality audit](benchmarks/clustering-quality.json) · [Limitation-passage benchmark](benchmarks/passage-clustering.json) · [Evidence report](outputs/gap_analysis.json) · [Automated checks](https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research/actions)
+
+The project is a sequential modular research-assistance pipeline, not an autonomous LLM agent or a system that establishes clinical claims. Evidence matching is deterministic; reviewer quality and research-gap novelty remain human judgments.
+
+## Overview
 
 Systematic literature reviews require researchers to collect relevant papers, inspect abstracts, identify common themes, compare methodologies, and determine areas that may require further investigation.
 
@@ -35,7 +50,7 @@ The term **agentic** refers to modular sequential orchestration of research task
 
 ---
 
-# ✨ Features
+## ✨ Features
 
 * 📚 Literature retrieval from Semantic Scholar and arXiv
 * 🧹 Relevance filtering and duplicate removal
@@ -58,7 +73,7 @@ The term **agentic** refers to modular sequential orchestration of research task
 
 ---
 
-# 🛠️ Technology Stack
+## 🛠️ Technology Stack
 
 | Category             | Technologies                                  |
 | -------------------- | --------------------------------------------- |
@@ -78,7 +93,7 @@ The term **agentic** refers to modular sequential orchestration of research task
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
 ```text
 agentic-ai-xai-research/
@@ -134,7 +149,7 @@ agentic-ai-xai-research/
 
 ---
 
-# ⚙️ Research Workflow
+## ⚙️ Research Workflow
 
 ```text
 Literature Retrieval
@@ -168,7 +183,7 @@ Potential Research-Gap Hypotheses
 
 ---
 
-# 🔬 Research Questions
+## 🔬 Research Questions
 
 ### RQ1 — Literature Organization
 
@@ -188,7 +203,7 @@ Can abstract-level evidence be grouped into defensible potential research-gap hy
 
 ---
 
-# 📊 Dataset and Experimental Summary
+## 📊 Dataset and Experimental Summary
 
 The current case-study corpus contains:
 
@@ -208,7 +223,7 @@ The best silhouette coefficient is low, indicating weak global semantic separati
 
 ---
 
-# 🧠 Semantic Embedding
+## 🧠 Semantic Embedding
 
 The main semantic representation uses:
 
@@ -234,7 +249,7 @@ The selected value of K is determined using the highest silhouette coefficient, 
 
 ---
 
-# 📊 Baseline Comparison
+## 📊 Baseline Comparison
 
 The main semantic embedding approach is compared with:
 
@@ -254,7 +269,7 @@ The baseline comparison is descriptive. Statistical significance testing and con
 
 ---
 
-# 🧪 Ablation Study
+## 🧪 Ablation Study
 
 The ablation study evaluates three text-input configurations:
 
@@ -268,7 +283,7 @@ The title-only configuration achieved the highest silhouette coefficient in this
 
 ---
 
-# 🔁 Stability Analysis
+## 🔁 Stability Analysis
 
 The stability experiment evaluates K-Means using the following random seeds:
 
@@ -297,7 +312,7 @@ These results suggest relatively stable clustering initialization behavior, whil
 
 ---
 
-# 🔍 Potential Research-Gap Analysis
+## 🔍 Potential Research-Gap Analysis
 
 The gap-analysis stage extracts exact evidence-bearing sentences from available abstracts and groups them into research themes.
 
@@ -325,7 +340,7 @@ These statements are **potential research-gap hypotheses**, not confirmed resear
 
 ---
 
-# 📈 Outputs and Visualizations
+## 📈 Outputs and Visualizations
 
 The project generates outputs for:
 
@@ -368,21 +383,21 @@ outputs/figures/
 
 ---
 
-# 🚀 Installation
+## 🚀 Installation
 
-## 1. Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/prannoychandola/agentic-ai-literature-analysis-healthcare-xai-research.git
 ```
 
-## 2. Navigate to the Project
+### 2. Navigate to the Project
 
 ```bash
 cd agentic-ai-literature-analysis-healthcare-xai-research
 ```
 
-## 3. Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ### Windows PowerShell
 
@@ -398,7 +413,7 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-## 4. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
@@ -407,7 +422,7 @@ pip install -r requirements.txt
 
 ---
 
-## 5. Run the Offline Tests
+### 5. Run the Offline Tests
 
 ```bash
 python -m unittest discover -s tests -v
@@ -416,7 +431,7 @@ python -m unittest discover -s tests -v
 The suite checks committed artifact integrity, repository-relative paths, duplicate merging (including transitive matches), and retry behavior without contacting external literature APIs. GitHub Actions runs the same suite on Python 3.10 and 3.12.
 
 ---
-# 🔐 Environment Configuration
+## 🔐 Environment Configuration
 
 Copy the example environment file.
 
@@ -444,11 +459,11 @@ $env:SEMANTIC_SCHOLAR_API_KEY="YOUR_NEW_API_KEY"
 
 ---
 
-# ▶️ Running the Project
+## ▶️ Running the Project
 
 Run the commands from the project root.
 
-## 1. Literature Retrieval
+### 1. Literature Retrieval
 
 ```bash
 python scripts/run_retrieval.py
@@ -460,7 +475,7 @@ To intentionally regenerate retrieval outputs:
 python scripts/run_retrieval.py --overwrite
 ```
 
-## 2. Semantic Analysis and Clustering
+### 2. Semantic Analysis and Clustering
 
 ```bash
 python scripts/run_analysis.py
@@ -472,7 +487,7 @@ To intentionally regenerate clustering outputs:
 python scripts/run_analysis.py --overwrite
 ```
 
-## 3. Baseline Evaluation
+### 3. Baseline Evaluation
 
 ```bash
 python scripts/run_evaluation.py
@@ -484,7 +499,7 @@ To intentionally regenerate baseline outputs:
 python scripts/run_evaluation.py --overwrite
 ```
 
-## 4. Ablation Study
+### 4. Ablation Study
 
 ```bash
 python scripts/run_ablation.py
@@ -496,13 +511,13 @@ To intentionally regenerate ablation outputs:
 python scripts/run_ablation.py --overwrite
 ```
 
-## 5. Stability Analysis
+### 5. Stability Analysis
 
 ```bash
 python scripts/run_stability.py
 ```
 
-## 6. Potential Research-Gap Analysis
+### 6. Potential Research-Gap Analysis
 
 ```bash
 python scripts/run_gap_analysis.py
@@ -510,7 +525,7 @@ python scripts/run_gap_analysis.py
 
 ---
 
-# ⚠️ Overwrite Protection
+## ⚠️ Overwrite Protection
 
 The analysis, evaluation, and ablation stages include overwrite protection.
 
@@ -532,7 +547,7 @@ Regenerating outputs may:
 
 ---
 
-# 🧪 Testing
+## 🧪 Testing
 
 Run the lightweight integrity tests:
 
@@ -559,115 +574,7 @@ The tests are designed to avoid:
 
 ---
 
-# 📌 Limitations
-
-### Corpus Coverage
-
-The case study uses a retrieved literature corpus and is not an exhaustive systematic review of all healthcare XAI publications.
-
-### Abstract-Level Analysis
-
-Most analysis is based on titles and abstracts. Full-text methods, datasets, limitations, and experimental details may not be captured.
-
-### Single Embedding Model
-
-The main experiments use one sentence-transformer model. Other embedding models may produce different representations and clustering behavior.
-
-### Weak Semantic Separation
-
-The best silhouette coefficient is low, indicating weak global separation between clusters.
-
-### No Labelled Ground Truth
-
-The task is unsupervised clustering. Therefore, F1-score, precision, recall, and ROC-AUC are not reported because labelled ground-truth classes are unavailable.
-
-### No Statistical Significance Testing
-
-Baseline and ablation comparisons are descriptive. Statistical significance testing and confidence intervals are not currently included.
-
-### No Human Expert Validation
-
-The current implementation does not include formal clinician or domain-expert validation. Potential research-gap candidates should be reviewed by qualified researchers before being treated as established findings.
-
-### Potential Research-Gap Interpretation
-
-Evidence-support counts are not proof that a research gap exists. The extracted candidates should be treated as hypotheses for further investigation.
-
----
-
-# 🔮 Future Improvements
-
-* Compare multiple embedding models
-* Evaluate additional clustering algorithms
-* Use full-text literature instead of abstracts only
-* Add topic modelling and keyword-based analysis
-* Include expert-labelled evaluation subsets
-* Add statistical significance testing
-* Improve domain-specific evidence extraction
-* Add clinical-context and dataset metadata
-* Expand the healthcare XAI literature corpus
-* Investigate explanation reliability, fairness, uncertainty, and robustness
-* Develop an interactive research-analysis dashboard
-* Add automated experiment tracking and versioning
-
----
-
-# 📜 Data and Licensing Notice
-
-This repository contains literature metadata, a research corpus, abstract-derived evidence, embeddings, and analytical outputs.
-
-Before redistributing or using the data publicly:
-
-* Review the terms of the original data providers.
-* Check whether abstracts and extracted passages may be redistributed.
-* Respect publisher and repository licensing requirements.
-* Use original source records for authoritative bibliographic information.
-* Do not treat the included corpus as a complete literature review.
-
-The code is provided under the license included in this repository. Data and generated artifacts may be subject to separate rights and restrictions.
-
----
-
-# 👨‍💻 Author
-
-## Prannoy Chandola
-
-**Aspiring AI Engineer and AI Researcher**
-
-Interested in:
-
-* Artificial Intelligence
-* Machine Learning
-* Deep Learning
-* Natural Language Processing
-* Generative AI
-* Explainable AI
-* Agentic AI
-* AI Research
-
-### GitHub
-
-https://github.com/prannoychandola
-
-### LinkedIn
-
-https://www.linkedin.com/in/prannoy-chandola-8a53b5366/
-
----
-
-# 📜 License
-
-This project is licensed under the **MIT License**.
-
-See the `LICENSE` file for more information.
-
----
-
-<div align="center">
-
-⭐ If you found this project useful, consider giving it a star on GitHub.
-
-</div>
+## Reproducibility safeguards
 
 ### Safe retrieval refresh
 
@@ -677,6 +584,7 @@ A refresh must retrieve the configured record count from both sources before rep
 
 **Evidence gate:** `python scripts/verify_evidence.py` audits the checked-in gap report without modifying it. It verifies paper IDs, titles, exact whitespace-normalized abstract quotes, minimum evidence counts, declared gap statements and theme/limitation rules, and exports deterministic character offsets and quote SHA-256 digests. The gap-generation stage calls the same gate before writing results. This detects fabricated passages and inconsistent rules; it does not establish semantic entailment, clinical validity, or that a potential gap is genuinely novel.
 
+## Offline quality and evidence review
 
 ### Offline clustering quality and evidence-scope audit
 
@@ -729,3 +637,113 @@ python scripts/compare_reviews.py --review-a reports/reviewer-a.csv --review-b r
 ```
 
 The tool rejects altered/duplicate/missing source rows and identical reviewer identities/files, computes paired observed agreement and Cohen's kappa separately for domain and support, and exports pending, uncertain, conflicting and agreed relevant/direct decisions for adjudication. Kappa is null when undefined; blanks do not count as agreement. The code does not establish that reviewers are independent or qualified; those conditions must be ensured by the research team. **No human review decisions or agreement scores are currently claimed.**
+
+## 📌 Limitations
+
+### Corpus Coverage
+
+The case study uses a retrieved literature corpus and is not an exhaustive systematic review of all healthcare XAI publications.
+
+### Abstract-Level Analysis
+
+Most analysis is based on titles and abstracts. Full-text methods, datasets, limitations, and experimental details may not be captured.
+
+### Single Embedding Model
+
+The main experiments use one sentence-transformer model. Other embedding models may produce different representations and clustering behavior.
+
+### Weak Semantic Separation
+
+The best silhouette coefficient is low, indicating weak global separation between clusters.
+
+### No Labelled Theme Ground Truth
+
+The task is unsupervised clustering. Therefore, F1-score, precision, recall, and ROC-AUC are not reported because labelled ground-truth classes are unavailable.
+
+### No Statistical Significance Testing
+
+Baseline and ablation comparisons are descriptive. Statistical significance testing and confidence intervals are not currently included.
+
+### No Human Expert Validation
+
+The current implementation includes an independent review and agreement workflow, but no completed clinician or domain-expert validation decisions are claimed. Potential research-gap candidates should be reviewed by qualified researchers before being treated as established findings.
+
+### Potential Research-Gap Interpretation
+
+Evidence-support counts are not proof that a research gap exists. The extracted candidates should be treated as hypotheses for further investigation.
+
+---
+
+## 🔮 Future Improvements
+
+* Compare multiple embedding models
+* Evaluate additional clustering algorithms
+* Use full-text literature instead of abstracts only
+* Compare additional independent semantic/topic representations
+* Obtain independent expert-labelled evaluation subsets using the existing review workflow
+* Add hypothesis-driven inferential comparisons on a suitably labelled evaluation set
+* Improve domain-specific evidence extraction
+* Add clinical-context and dataset metadata
+* Expand the healthcare XAI literature corpus
+* Investigate explanation reliability, fairness, uncertainty, and robustness
+* Develop an interactive research-analysis dashboard
+* Add automated experiment tracking and versioning
+
+---
+
+## 📜 Data and Licensing Notice
+
+This repository contains literature metadata, a research corpus, abstract-derived evidence, embeddings, and analytical outputs.
+
+Before redistributing or using the data publicly:
+
+* Review the terms of the original data providers.
+* Check whether abstracts and extracted passages may be redistributed.
+* Respect publisher and repository licensing requirements.
+* Use original source records for authoritative bibliographic information.
+* Do not treat the included corpus as a complete literature review.
+
+The code is provided under the license included in this repository. Data and generated artifacts may be subject to separate rights and restrictions.
+
+---
+
+## 👨‍💻 Author
+
+## Prannoy Chandola
+
+**Aspiring AI Engineer and AI Researcher**
+
+Interested in:
+
+* Artificial Intelligence
+* Machine Learning
+* Deep Learning
+* Natural Language Processing
+* Generative AI
+* Explainable AI
+* Agentic AI
+* AI Research
+
+### GitHub
+
+https://github.com/prannoychandola
+
+### LinkedIn
+
+https://www.linkedin.com/in/prannoy-chandola-8a53b5366/
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
+See the `LICENSE` file for more information.
+
+---
+
+<div align="center">
+
+⭐ If you found this project useful, consider giving it a star on GitHub.
+
+</div>
